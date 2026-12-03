@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f2f3ee; --fg: #10231c; --muted: #55645d;
+  --panel: #e6e9e1; --line: #cfd5ca;
+}
+.dark {
+  --bg: #0b1210; --fg: #eef1ea; --muted: #94a39b;
+  --panel: #141e1a; --line: #25342e;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); }
+:focus-visible { outline: 3px solid #2a3cff; outline-offset: 3px; }
+
+/* hero shapes assemble once on load */
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-60px) rotate(var(--r0, -12deg)); }
+  to   { opacity: 1; transform: translateY(0) rotate(var(--r1, 0deg)); }
+}
+.drop { animation: drop 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; animation-delay: var(--d, 0s); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .drop { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
